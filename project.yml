@@ -1,0 +1,46 @@
+name: HealthDrinkTracker
+options:
+  minimumXcodeGenVersion: 2.38.0
+  deploymentTarget:
+    iOS: '17.0'
+packages:
+  TrackerCore:
+    path: Packages/TrackerCore
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    IPHONEOS_DEPLOYMENT_TARGET: '17.0'
+    CLANG_ENABLE_MODULES: YES
+targets:
+  HealthDrinkTracker:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOS
+        excludes:
+          - Resources/Info.plist
+          - HealthDrinkTracker.entitlements
+    dependencies:
+      - package: TrackerCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.HealthDrinkTracker
+        PRODUCT_NAME: HealthDrinkTracker
+        INFOPLIST_FILE: iOS/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: iOS/HealthDrinkTracker.entitlements
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: '1'
+        MARKETING_VERSION: '0.1.0'
+        CURRENT_PROJECT_VERSION: '1'
+        SUPPORTS_MACCATALYST: NO
+        SWIFT_EMIT_LOC_STRINGS: YES
+schemes:
+  HealthDrinkTracker:
+    build:
+      targets:
+        HealthDrinkTracker: all
+    run:
+      config: Debug
+    archive:
+      config: Release
