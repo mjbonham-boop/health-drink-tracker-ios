@@ -1,0 +1,35 @@
+name: iOS build and core tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Show tool versions
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Validate configuration and regenerate project
+        run: |
+          python3 scripts/validate_project.py
+          python3 scripts/generate_project.py
+          git diff --exit-code -- HealthDrinkTracker.xcodeproj
+      - name: Test calculations and date handling
+        run: swift test --package-path Packages/TrackerCore
+      - name: Compile iPhone Simulator app
+        run: >-
+          xcodebuild -project HealthDrinkTracker.xcodeproj
+          -scheme HealthDrinkTracker -configuration Debug
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build/DerivedData
+          CODE_SIGNING_ALLOWED=NO build
