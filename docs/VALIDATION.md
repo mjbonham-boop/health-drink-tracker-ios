@@ -3,13 +3,15 @@
 ## Performed in this workspace
 
 - Swift 6.0.3 on Linux compiled the Foundation-only TrackerCore package.
-- `swift test --package-path Packages/TrackerCore`: **23 tests passed, 0 failures**.
+- `swift test --package-path Packages/TrackerCore`: **33 tests passed, 0 failures**, including 10 scatter-analysis tests.
 - Tests cover waking-date drinking joins, missing versus zero values, per-metric counts, sample SD, duplicate dates, Codable, strict date parsing, DST, sleep gaps/overlaps, source separation, ambiguous sources, midnight boundaries, current incomplete days, raw-sample HRV averages, exercise overlap rejection, and final RHR estimate selection.
+- Scatter tests additionally cover health-only dates, finite manual overrides, duplicate-date precedence, positive/negative/constant correlation, insufficient pairs, and numeric stability.
 - Swift frontend syntax parsing completed for the iOS sources. This is not iOS SDK typechecking.
 - Python project/configuration validation and plist/OpenStep syntax checks passed.
+- Three project-generator tests passed, including preservation of local signing/version settings, deterministic source discovery, and rejection of unsupported projects without overwriting them.
 - Repository inspection excludes personal diary records, raw Health exports, private Site identifiers, signing files, and credentials. All unit test records are synthetic.
 
-## Not yet performed
+## Not yet performed for the scatter/PDF update
 
 - Xcode iOS simulator build/typecheck (this workspace has no Xcode or iOS SDK).
 - Simulator navigation/accessibility/UI tests.
@@ -29,3 +31,6 @@
 8. Test export, notifications, and delete-all. Export is sensitive; deletion must leave HealthKit data untouched and disable the reminder.
 9. Run with larger Dynamic Type and VoiceOver; check long source labels and all chart summaries.
 10. Complete privacy, branding, accessibility, and distribution review before inviting external testers.
+11. In Trends, switch between bar comparisons and XY scatter; change both axes and all date filters. Check a drinks-versus-score plot and a metric-versus-metric plot with no drinks entered. Confirm empty data, repeated values, and fewer than three pairs are handled honestly.
+12. Export a PDF, open it in Files, and inspect all 11 pages: cover, nine pages of metric comparisons, and the selected scatter. Confirm means, sample SDs, counts, selected axes/date range, missing data labels, and page numbers. Check that no diary notes appear. Repeat with one observation and an empty selected scatter.
+13. Update over the existing installed app without deleting it; confirm old entries and manual scores are unchanged. This update changes neither the archive schema nor storage code.

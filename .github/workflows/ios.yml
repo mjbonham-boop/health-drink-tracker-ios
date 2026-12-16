@@ -21,6 +21,7 @@ jobs:
           swift --version
       - name: Validate configuration and regenerate project
         run: |
+          python3 scripts/test_generate_project.py
           python3 scripts/validate_project.py
           python3 scripts/generate_project.py
           git diff --exit-code -- HealthDrinkTracker.xcodeproj
