@@ -33,7 +33,7 @@ After adding or removing app source files:
 python3 scripts/generate_project.py
 ```
 
-Commit the regenerated `.xcodeproj` with the source. The generator uses only the Python standard library and creates deterministic identifiers. It resets generated target settings to the repository defaults, including the placeholder bundle identifier; reapply your local signing settings after regeneration. `project.yml` is an optional equivalent XcodeGen specification, but the checked-in project and CI are generated with the Python script so Homebrew/XcodeGen are not required.
+Commit the regenerated `.xcodeproj` with the source. The generator uses only the Python standard library and creates deterministic identifiers. It preserves existing Debug/Release build settings and project attributes, including your bundle identifier, development team, signing, version and build number, and keeps an existing shared scheme. It stops without overwriting an unreadable or unsupported project. Run `python3 scripts/test_generate_project.py` to verify preservation on temporary synthetic projects. `project.yml` is an optional starter XcodeGen specification that contains default settings; it does not provide this preservation. The checked-in project and CI use the Python script, so Homebrew/XcodeGen are not required. For updates to an already installed app, see [UPDATING.md](UPDATING.md).
 
 ## Automated checks
 

@@ -7,13 +7,17 @@ A private daily journal connecting the previous evening's drinking with sleep, r
 - SwiftUI check-in, date-based history editing, and optional manual Apple/Oura scores.
 - Read-only HealthKit import of Apple Watch sleep/awake/deep/REM minutes, daily HRV SDNN, final daily resting heart rate, exercise minutes, and respiratory rate.
 - Separate Oura awake time from verified `com.ouraring.oura` samples; Oura scores and overnight HRV/RHR stay manual.
-- Individual bar charts comparing **0 drinks** with **>0 drinks**, including sample SD and counts, for all supported metrics; all-time/90-day/30-day filters.
+- Individual bar charts comparing **0 drinks** with **>0 drinks**, including sample SD and counts, for all 18 metrics; all-time/90-day/30-day filters.
+- Selectable XY scatter plots for previous-evening drinks or any metric versus another metric, with same-date pairs and Pearson correlation when supported by the data.
+- Explicit PDF report export with all 18 bar comparisons and the selected scatter plot/date range; JSON export remains the full-record backup copy.
 - A single optional 9 AM local reminder with neutral notification text.
 - Protected on-device JSON storage, explicit JSON export, and delete-all controls. No backend, sign-in, ads, third-party SDKs, or analytics.
 
 ## Open and run
 
-See [docs/BUILD.md](docs/BUILD.md). Open `HealthDrinkTracker.xcodeproj` on a Mac with Xcode, choose your Apple development team and a unique bundle identifier, and run on your iPhone. The local `TrackerCore` package has no external dependencies.
+Already running the app? See [docs/UPDATING.md](docs/UPDATING.md) for GitHub/Xcode updates, keeping saved records, using scatter plots/PDF export, and TestFlight.
+
+For the first build, see [docs/BUILD.md](docs/BUILD.md). Open `HealthDrinkTracker.xcodeproj` on a Mac with Xcode, choose your Apple development team and a unique bundle identifier, and run on your iPhone. The local `TrackerCore` package has no external dependencies.
 
 Device signing and HealthKit entitlements require setup in your Apple developer account. Simulator builds can validate the UI but cannot substitute for physical-device Health permissions and import testing. The checked-in CI workflow builds for the iOS simulator and runs the core tests on macOS.
 
@@ -29,7 +33,7 @@ Device signing and HealthKit entitlements require setup in your Apple developer 
 
 ## Statistics
 
-Each chart uses only dates with both a recorded drink count and a value for that metric. Missing drinks are not zero. Means and **sample SD (n−1)** are computed separately for the two groups. A single observation has a mean but no SD. Device sources remain separate. SD describes day-to-day variation, not statistical significance or a confidence interval. This observational journal does not establish causation, diagnose illness, or predict alcohol withdrawal.
+Each chart uses only dates with both a recorded drink count and a value for that metric. Missing drinks are not zero. Means and **sample SD (n−1)** are computed separately for the two groups. A single observation has a mean but no SD. Scatter plots pair the selected values by recorded date, without requiring drinks for metric-versus-metric comparisons. Pearson r requires at least three paired dates and nonconstant values on both axes. Device sources remain separate. SD describes day-to-day variation, not statistical significance or a confidence interval. This observational journal does not establish causation, diagnose illness, or predict alcohol withdrawal.
 
 ## Privacy
 
@@ -51,11 +55,12 @@ swift test
 ```
 
 ```sh
+python3 scripts/test_generate_project.py
 python3 scripts/generate_project.py
 python3 scripts/validate_project.py
 ```
 
-Project generation is deterministic. The Xcode project is included so XcodeGen is optional. `project.yml` is provided as an alternative project specification. Run tests and re-generate after adding Swift source files.
+Project generation is deterministic and preserves existing Debug/Release build settings, signing, bundle ID, version/build, project attributes, and the shared scheme. The Xcode project is included, so XcodeGen is optional; `project.yml` is a starter specification and does not preserve local settings. Run tests and re-generate after adding Swift source files.
 
 ## Ownership
 
